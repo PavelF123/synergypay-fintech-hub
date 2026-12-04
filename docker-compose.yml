@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  synergypay-api:
+    build: .
+    container_name: synergypay_fintech_hub
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/fintech.db
+    restart: unless-stopped
