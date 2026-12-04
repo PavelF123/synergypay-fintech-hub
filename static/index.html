@@ -296,7 +296,8 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        showAlert("Ошибка платежа: " + (data.detail || "Неизвестная ошибка"), true);
+        const errMsg = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || "Неизвестная ошибка");
+        showAlert("Ошибка платежа: " + errMsg, true);
       } else {
         showAlert(`Транзакция ${data.tx_uuid} обработана со статусом: ${data.status} (Risk Score: ${data.risk_score})`);
         loadDashboard();
